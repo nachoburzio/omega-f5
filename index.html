@@ -69,15 +69,18 @@ th{font-size:13px;color:var(--mut);font-weight:600}th:first-child,td:first-child
 td.pts{font:400 24px Anton,sans-serif}
 tr.lead td{background:light-dark(#f4f8e6,#16281c)}
 ol{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
-li{display:grid;grid-template-columns:2.4em minmax(0,1fr) 5.2em minmax(0,1fr) 8.6em;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+li{display:grid;grid-template-columns:2.4em minmax(0,1fr) 5.2em minmax(0,1fr) 8.6em 44px;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
 .card .dot,dialog .dot{box-shadow:0 0 0 1.5px var(--mut)}
 li .n{color:var(--mut);font-variant-numeric:tabular-nums}
 li .chip{overflow:hidden}li .ta{justify-self:end;flex-direction:row-reverse}li .tb{justify-self:start}
 li .res{font:600 14px Barlow,sans-serif;white-space:nowrap;text-align:center;background:var(--bg);border-radius:8px;padding:5px 0;color:var(--mut)}li .res.d{color:var(--ink);font-weight:700}
-li .lo{opacity:.4;font-weight:600}li .wi::after{content:"✓";color:var(--pitch);font-weight:800}
+li .lo{opacity:.4;font-weight:600}li .wi{font-weight:800}li .res.w{color:var(--ink);font-weight:700}
 li .meta{color:var(--mut);font-size:14px;white-space:nowrap;text-align:left;padding-left:6px;font-variant-numeric:tabular-nums}
 li.empty{display:block;color:var(--mut);padding:10px 0}
-@media(max-width:600px){li{grid-template-columns:2em minmax(0,1fr) 4.8em minmax(0,1fr);row-gap:2px}li .meta{grid-column:2/-1;text-align:center}}
+@media(max-width:600px){li{grid-template-columns:1.7em minmax(0,1fr) 4.6em minmax(0,1fr) 44px;column-gap:6px;row-gap:2px}li .chip{gap:5px;font-size:15px}li .dot{width:14px;height:14px}li .meta{grid-column:2/5;grid-row:2;text-align:center}li .ed{grid-row:1/3;grid-column:5}}
+li .ed{width:44px;height:44px;min-height:44px;padding:0;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center}li .ed svg{width:20px;height:20px}
+.fixb{min-height:40px;font-size:14px;background:var(--card);border:1px solid var(--line);margin-left:auto}
+#dbx .sep{height:1px;background:var(--line);margin:4px 0}
 details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:6px 0 4px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
@@ -171,7 +174,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
  </div>
  <div class="side" id="sb"><span class="chip"><span class="dot"></span><span class="nm"></span></span><button class="win" data-s="b">GANÓ</button></div>
 </section>
-<div class="bench"><span>Afuera esperando:</span><span class="chip" id="wc"><span class="dot"></span><span class="nm"></span></span><span class="mut" id="rule"></span></div>
+<div class="bench"><span>Afuera esperando:</span><span class="chip" id="wc"><span class="dot"></span><span class="nm"></span></span><span class="mut" id="rule"></span><button class="fixb" id="bfix">Corregir cancha</button></div>
 
 <div class="launch"><button id="bfs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Modo cancha: botones grandes</button><button id="blk" style="background:#111;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pantalla de bloqueo OMEGA</button></div>
 <details class="card" style="margin-top:12px"><summary>Cómo usarla con el celu "bloqueado" (iPhone)</summary>
@@ -186,7 +189,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
 <div class="grid">
  <section class="card"><h2>Tabla <button id="bcopy">Copiar para WhatsApp</button></h2><div class="scroll"><table><thead><tr><th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th></tr></thead><tbody id="tbody"></tbody></table></div>
   <textarea id="cp" hidden readonly aria-label="Resumen para copiar"></textarea></section>
- <section class="card"><h2>Partidos <button id="bundo">Deshacer último</button></h2><ol id="hist"></ol></section>
+ <section class="card"><h2>Partidos <button id="bundo">Deshacer cambio</button></h2><p class="mut" style="margin:-4px 0 8px;font-size:14px">Tocá el lápiz de un partido para cambiar el resultado o eliminarlo.</p><ol id="hist"></ol></section>
 </div>
 
 <details class="card" style="margin-bottom:40px"><summary>Ajustes y reinicio</summary>
@@ -278,11 +281,11 @@ const render=()=>{
  $('bdr').classList.toggle('hl',S.up);$('fdr').classList.toggle('hl',S.up);$('ldr').classList.toggle('up',S.up);
  $('rule').textContent='Partidos de '+S.cfg.min+' min o hasta 2 goles: tocá quién ganó o Empate. En empate sale el que estaba hace más.';
  $('tbody').innerHTML=stats().map((x,i)=>`<tr class="${i===0&&x.pj?'lead':''}"><td>${chip(x.id,'')}</td><td class="pts">${x.pts}</td><td>${x.pj}</td><td>${x.g}</td><td>${x.e}</td><td>${x.p}</td></tr>`).join('');
- const li=(x,i)=>`<li><span class="n">#${i+1}</span>${chip(x.a,'ta '+(x.r==='a'?'wi':x.r==='b'?'lo':''))}<span class="res ${x.r==='d'?'d':''}">${x.r==='d'?'Empate':'vs'}</span>${chip(x.b,'tb '+(x.r==='b'?'wi':x.r==='a'?'lo':''))}<span class="meta">${mmss(x.d)} · sale ${N[x.out]}</span></li>`;
+ const li=(x,i)=>`<li><span class="n">#${i+1}</span>${chip(x.a,'ta '+(x.r==='a'?'wi':x.r==='b'?'lo':''))}<span class="res ${x.r==='d'?'d':'w'}">${x.r==='d'?'Empate':x.r==='a'?'◂ ganó':'ganó ▸'}</span>${chip(x.b,'tb '+(x.r==='b'?'wi':x.r==='a'?'lo':''))}<span class="meta">${mmss(x.d)} · sale ${N[x.out]}</span><button class="ed" data-i="${i}" aria-label="Corregir partido ${i+1}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button></li>`;
  const rev=S.m.map((x,i)=>li(x,i)).reverse(),none='<li class="empty">Todavía no terminó ningún partido.</li>';
  $('hist').innerHTML=rev.join('')||none;$('fhist').innerHTML=rev.slice(0,4).join('')||none;
  $('ftbody').innerHTML=$('tbody').innerHTML;
- $('bundo').disabled=!S.m.length;$('bundo').style.opacity=S.m.length?1:.4;
+ const nu=(S.u||[]).length;$('bundo').disabled=!nu;$('bundo').style.opacity=nu?1:.4;
  $('cmin').value=S.cfg.min;$('ctot').value=S.cfg.total;$('cw').value=S.w;$('cw').disabled=S.m.length>0||S.acc>0||!!S.st;
  $('fic').innerHTML=S.st?'<path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>':'<path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/>';
  $('fplay').setAttribute('aria-label',S.st?'Pausar reloj':'Arrancar reloj');
@@ -292,16 +295,17 @@ const render=()=>{
 const dlg=$('dlg');
 const ask=(q,t,opts)=>{$('dq').textContent=q;$('dt').textContent=t;const bx=$('dbx');bx.innerHTML='';
  opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.l;b.className=o.c||'ghost';b.addEventListener('click',()=>{dlg.close();o.f&&o.f()});bx.appendChild(b)});
- try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
+ const bs=bx.querySelectorAll('button');bs.length&&bs[bs.length-1].focus()};
 let tt=null,tf=null;
 const toast=(msg,bl,fn)=>{$('tm').textContent=msg;tf=fn||null;$('tu').hidden=!fn;$('tu').textContent=bl||'';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),7000)};
 
 const stop=()=>{S.acc=el();S.st=null};
 const commit=(r,out)=>{
  alarmStop();
- const prev={a:S.a,b:S.b,w:S.w,acc:S.acc,up:S.up,ent:{...S.ent}};
+ snap('result',(r==='d'?'Empate ':'Ganó '+N[r==='a'?S.a:S.b]+' ')+'(partido #'+(S.m.length+1)+')');
  if(!S.t0)S.t0=Date.now();
- S.m.push({a:S.a,b:S.b,r,d:Math.min(S.acc,dur()),ts:Date.now(),out,prev});
+ S.m.push({a:S.a,b:S.b,r,d:Math.min(S.acc,dur()),ts:Date.now(),out,ent:{...S.ent}});
  const inc=S.w;if(out===S.a)S.a=inc;else S.b=inc;
  S.w=out;S.ent[inc]=S.m.length;S.ent[out]=null;S.acc=0;S.st=null;S.up=false;
  save();render();
@@ -313,7 +317,44 @@ const draw=()=>{stop();const ea=S.ent[S.a],eb=S.ent[S.b];
  save();render();
  ask('Empate','Los dos entraron juntos. ¿Quién sale?',[
   {l:'Sale '+N[S.a],c:'tm t-'+S.a,f:()=>commit('d',S.a)},{l:'Sale '+N[S.b],c:'tm t-'+S.b,f:()=>commit('d',S.b)},{l:'Cancelar'}])};
-const undo=()=>{if(!S.m.length)return;const x=S.m.pop();Object.assign(S,x.prev,{ent:{...x.prev.ent},st:null});save();render();$('toast').classList.remove('on')};
+/* Deshacer universal: cada cambio guarda una foto del torneo */
+function snap(k,l){const{u,fsm,lkm,...rest}=S;S.u=u||[];S.u.push({k,l,s:JSON.parse(JSON.stringify(rest))});if(S.u.length>50)S.u.shift()}
+const undo=()=>{const u=S.u||[];if(!u.length){toast('No hay cambios para deshacer');return}
+ const x=u.pop(),keep={u,fsm:S.fsm,lkm:S.lkm};
+ if(x.k==='edit'){keep.acc=S.acc;keep.st=S.st;keep.up=S.up}
+ S={...x.s,...keep};save();render();toast('Deshecho: '+x.l)};
+const notStarted=()=>!S.st&&!S.acc&&!S.up;
+const entOf=x=>x.ent||(x.prev&&x.prev.ent)||{};
+const setResult=(i,r,out)=>{const x=S.m[i];if(!x)return;
+ snap('edit','cambio en partido #'+(i+1));
+ const last=i===S.m.length-1,moved=out!==x.out;
+ if(last&&moved&&notStarted()){const e=entOf(x);
+  if(S.a===out)S.a=x.out;else if(S.b===out)S.b=x.out;
+  S.w=out;S.ent[x.out]=e[x.out]!=null?e[x.out]:0;S.ent[out]=null}
+ x.r=r;x.out=out;save();render();
+ toast(moved&&!(last&&notStarted())?'Resultado corregido. La cancha no se movió: si quedó mal, usá Corregir cancha':'Partido #'+(i+1)+' corregido','Deshacer',undo)};
+const pickResult=(i,r)=>{const x=S.m[i];if(r!=='d'){setResult(i,r,r==='a'?x.b:x.a);return}
+ const e=entOf(x),ea=e[x.a],eb=e[x.b];
+ if(ea!=null&&eb!=null&&ea!==eb){setResult(i,'d',ea<eb?x.a:x.b);return}
+ ask('Empate en el partido #'+(i+1),'¿Quién salió de la cancha?',[{l:'Salió '+N[x.a],c:'tm t-'+x.a,f:()=>setResult(i,'d',x.a)},{l:'Salió '+N[x.b],c:'tm t-'+x.b,f:()=>setResult(i,'d',x.b)},{l:'Cancelar'}])};
+const delMatch=i=>{const x=S.m[i];if(!x)return;
+ snap('edit','partido #'+(i+1)+' eliminado');
+ const last=i===S.m.length-1;S.m.splice(i,1);
+ if(last&&notStarted()){const e=entOf(x);S.a=x.a;S.b=x.b;S.w=IDS.find(t=>t!==x.a&&t!==x.b);S.ent={r:null,n:null,b:null,...e};S.ent[S.w]=null}
+ save();render();toast('Partido eliminado'+(last&&notStarted()?' y cancha vuelta atrás':''),'Deshacer',undo)};
+const editMatch=i=>{const x=S.m[i];if(!x)return;
+ const now=x.r==='d'?'Empate':'Ganó '+N[x.r==='a'?x.a:x.b];
+ ask('Partido #'+(i+1)+': '+N[x.a]+' vs '+N[x.b],'Ahora dice: '+now+'. Elegí el resultado correcto.',[
+  {l:'Ganó '+N[x.a],c:'tm t-'+x.a,f:()=>x.r!=='a'&&pickResult(i,'a')},
+  {l:'Empate',c:'go',f:()=>pickResult(i,'d')},
+  {l:'Ganó '+N[x.b],c:'tm t-'+x.b,f:()=>x.r!=='b'&&pickResult(i,'b')},
+  {l:'Eliminar este partido',c:'danger',f:()=>ask('¿Eliminar el partido #'+(i+1)+'?',N[x.a]+' vs '+N[x.b]+' · '+now+'. Se puede deshacer.',[{l:'Sí, eliminar',c:'danger',f:()=>delMatch(i)},{l:'Cancelar'}])},
+  {l:'Cancelar'}])};
+const fixField=()=>ask('Corregir cancha','¿Quién está esperando afuera ahora?',IDS.map(t=>({l:'Espera '+N[t],c:'tm t-'+t,f:()=>{
+  if(t===S.w){toast('No cambió nada');return}
+  snap('edit','cancha corregida');const p=IDS.filter(i=>i!==t);
+  if(p.includes(S.a)){S.b=p.find(i=>i!==S.a)}else if(p.includes(S.b)){S.a=p.find(i=>i!==S.b)}else{S.a=p[0];S.b=p[1]}
+  S.w=t;S.ent[S.a]=S.m.length;S.ent[S.b]=S.m.length;S.ent[t]=null;save();render();toast('Cancha corregida: espera '+N[t],'Deshacer',undo)}})).concat([{l:'Cancelar'}]));
 const toggle=()=>{if(S.up){alarmStop();return}if(S.st)stop();else{S.st=Date.now();if(!S.t0)S.t0=S.st}save();render()};
 const flash=b=>{b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash')};
 
@@ -353,11 +394,13 @@ hold($('ldr'),700,draw);
 hold($('lpl'),600,()=>{unlockAudio();toggle()});
 hold($('lun'),900,lockClose);
 
-$('bundo').addEventListener('click',()=>{const x=S.m[S.m.length-1];if(!x)return;
- ask('¿Deshacer el partido #'+S.m.length+'?',(x.r==='d'?'Empate '+N[x.a]+' – '+N[x.b]:'Ganó '+N[x.r==='a'?x.a:x.b]+' contra '+N[x.r==='a'?x.b:x.a])+'. Vuelve la cancha como estaba.',[{l:'Deshacer',c:'go',f:undo},{l:'Cancelar'}])});
+$('bundo').addEventListener('click',()=>{const u=S.u||[],x=u[u.length-1];if(!x)return;
+ ask('¿Deshacer el último cambio?','Último cambio: '+x.l+'.',[{l:'Deshacer',c:'go',f:undo},{l:'Cancelar'}])});
+['hist','fhist'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('.ed');if(b)editMatch(+b.dataset.i)}));
+$('bfix').addEventListener('click',fixField);
 $('tu').addEventListener('click',()=>{const f=tf;$('toast').classList.remove('on');f&&f()});
-$('brst').addEventListener('click',()=>ask('¿Reiniciar el torneo?','Se borran la tabla, los partidos y el reloj. No se puede deshacer.',[
- {l:'Sí, borrar todo',c:'danger',f:()=>{const c=S.cfg;S=def();S.cfg=c;save();render()}},{l:'Cancelar'}]));
+$('brst').addEventListener('click',()=>ask('¿Reiniciar el torneo?','Se borran la tabla, los partidos y el reloj. Si fue sin querer, se puede deshacer.',[
+ {l:'Sí, borrar todo',c:'danger',f:()=>{snap('result','reinicio del torneo');const c=S.cfg,u=S.u;S=def();S.cfg=c;S.u=u;save();render();toast('Torneo reiniciado','Deshacer',undo)}},{l:'Cancelar'}]));
 const num=(id,key,lo,hi)=>$(id).addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>=lo&&v<=hi){S.cfg[key]=v;save()}render()});
 num('cmin','min',1,30);num('ctot','total',10,600);
 $('cw').addEventListener('change',e=>{const w=e.target.value;const p=IDS.filter(i=>i!==w);S.w=w;S.a=p[0];S.b=p[1];S.ent={r:0,n:0,b:0};S.ent[w]=null;save();render()});
