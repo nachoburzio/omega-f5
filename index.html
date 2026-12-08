@@ -64,11 +64,14 @@ th{font-size:13px;color:var(--mut);font-weight:600}th:first-child,td:first-child
 td.pts{font:400 24px Anton,sans-serif}
 tr.lead td{background:light-dark(#f4f8e6,#16281c)}
 ol{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
-li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-li .n{color:var(--mut);width:2.2em;font-variant-numeric:tabular-nums}
-li .res{font:400 20px Anton,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-li .meta{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
-.empty{color:var(--mut);padding:10px 0}
+li{display:grid;grid-template-columns:2.4em minmax(0,1fr) 4.8em minmax(0,1fr) 8.6em;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.card .dot,dialog .dot{box-shadow:0 0 0 1.5px var(--mut)}
+li .n{color:var(--mut);font-variant-numeric:tabular-nums}
+li .chip{overflow:hidden}li .ta{justify-self:end;flex-direction:row-reverse}li .tb{justify-self:start}
+li .res{font:400 22px Anton,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center;background:var(--bg);border-radius:8px;padding:2px 0}
+li .meta{color:var(--mut);font-size:14px;white-space:nowrap;text-align:left;padding-left:6px;font-variant-numeric:tabular-nums}
+li.empty{display:block;color:var(--mut);padding:10px 0}
+@media(max-width:600px){li{grid-template-columns:2em minmax(0,1fr) 4.2em minmax(0,1fr);row-gap:2px}li .meta{grid-column:2/-1;text-align:center}}
 details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:6px 0 4px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
@@ -216,7 +219,7 @@ const render=()=>{
  $('rule').textContent='Gana el que llegue a '+S.cfg.goals+' gol'+(S.cfg.goals>1?'es':'')+' o va ganando a los '+S.cfg.min+':00. Empate: sale el que estaba hace más.';
  const st=stats();
  $('tbody').innerHTML=st.map((x,i)=>{const dg=x.gf-x.gc;return `<tr class="${i===0&&x.pj?'lead':''}"><td><span class="chip t-${x.id}"><span class="dot"></span>${N[x.id]}</span></td><td class="pts">${x.pts}</td><td>${x.pj}</td><td>${x.g}</td><td>${x.e}</td><td>${x.p}</td><td>${x.gf}</td><td>${x.gc}</td><td>${dg>0?'+':''}${dg}</td></tr>`}).join('');
- $('hist').innerHTML=S.m.length?S.m.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<li><span class="n">#${i+1}</span><span class="chip t-${x.a}"><span class="dot"></span>${N[x.a]}</span><span class="res">${x.ga} – ${x.gb}</span><span class="chip t-${x.b}"><span class="dot"></span>${N[x.b]}</span><span class="meta">${mmss(x.d)} · sale ${N[x.out]}</span></li>`).join(''):'<li class="empty">Todavía no terminó ningún partido.</li>';
+ $('hist').innerHTML=S.m.length?S.m.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<li><span class="n">#${i+1}</span><span class="chip ta t-${x.a}"><span class="dot"></span>${N[x.a]}</span><span class="res">${x.ga} – ${x.gb}</span><span class="chip tb t-${x.b}"><span class="dot"></span>${N[x.b]}</span><span class="meta">${mmss(x.d)} · sale ${N[x.out]}</span></li>`).join(''):'<li class="empty">Todavía no terminó ningún partido.</li>';
  $('bundo').disabled=!S.m.length;$('bundo').style.opacity=S.m.length?1:.4;
  $('cmin').value=S.cfg.min;$('cgol').value=S.cfg.goals;$('ctot').value=S.cfg.total;$('cw').value=S.w;
  const lock=S.m.length>0||S.acc>0||!!S.st;$('cw').disabled=lock;
