@@ -96,11 +96,11 @@ input,select{font:16px Barlow,sans-serif;min-height:44px;border-radius:10px;bord
 #fga{grid-area:a}#fgb{grid-area:b}
 .fsg.t-n{box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
 .fsg .nm{font:400 clamp(20px,3.6vh,32px)/1.1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em}
-.fsg .sc{font:400 clamp(34px,6.5vh,64px)/1 Anton,sans-serif;letter-spacing:.04em}
+.fsg .sc{font:400 clamp(34px,6.5vh,64px)/1 Anton,sans-serif;letter-spacing:.04em;margin-top:.18em}
 .fsg .hint{font:700 17px Barlow,sans-serif;opacity:.75}
 .fsg:active{transform:scale(.985);filter:brightness(1.15)}
 .fsg.flash{animation:fl .6s}@keyframes fl{0%{filter:brightness(1.9) saturate(1.3)}}
-.fs-mid{grid-area:mid;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}.fs-mid .fs-play{grid-column:1/-1}
+.fs-mid{grid-area:mid;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}.fs-mid .fs-play{grid-column:1/-1}
 .fs-b{background:#1b2620;color:#fff;min-height:64px;font-size:16px;line-height:1.15;padding:6px 8px}
 .fs-play{background:var(--hot);color:#111;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:120px;padding:4px 10px}
 .fs-play svg{width:30px;height:30px;flex:none}
@@ -125,7 +125,7 @@ dialog p{font:400 26px/1.15 Anton,sans-serif;margin:0 0 6px}
 #dbx .tm{background:var(--tc);color:var(--tt);box-shadow:inset 0 0 0 2px var(--line)}
 .lk{position:fixed;inset:0;z-index:6;background:#000;color:#8d8d8d;display:grid;grid-template-rows:auto minmax(0,.75fr) minmax(0,1.6fr) minmax(0,.75fr) auto;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}
 .lk[hidden]{display:none}
-.lk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.lk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px;white-space:nowrap}.lkx{--tc:#fff;background:#111;color:#bbb;border:1px solid #333;border-radius:999px;min-height:44px;font-size:14px;padding:6px 14px}
 .lck{font:400 min(40vw,20vh,300px)/.92 Anton,sans-serif;color:#e6e6e6;font-variant-numeric:tabular-nums;white-space:nowrap}
 .lck.up{color:var(--red);animation:blink 1s steps(2) infinite}
 .hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
@@ -135,7 +135,7 @@ dialog p{font:400 26px/1.15 Anton,sans-serif;margin:0 0 6px}
 .lkg{background:#060606;color:#9a9a9a;border:3px solid var(--tc);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
 .lkg.t-n{border-color:#4a4a4a;--tc:#777}
 .lkg .nm{font:400 clamp(20px,3.4vh,30px)/1.1 Anton,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd}
-.lkg .sc{font:400 clamp(30px,6vh,56px)/1 Anton,sans-serif;color:#e2e2e2;letter-spacing:.04em}
+.lkg .sc{font:400 clamp(30px,6vh,56px)/1 Anton,sans-serif;color:#e2e2e2;letter-spacing:.04em;margin-top:.18em}
 .lkg .hint{font-size:15px}
 .lk-mid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}.lkd{min-height:56px}.lkd{--tc:#fff;background:#0c0c0c;color:#e0e0e0;border:2px solid #444;min-height:70px;font:400 22px Anton,sans-serif;letter-spacing:.05em;border-radius:18px}.lkd.up{border-color:var(--hot)}
 .lkp{--tc:var(--hot);background:#0c0c0c;color:#d0d0d0;border:2px solid #3a3a2a;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px}#lpt{font-size:15px;color:#9a9a9a}
@@ -209,12 +209,13 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
  <div class="fs-mid">
   <button class="fs-play" id="fplay" aria-label="Arrancar o pausar el reloj"><svg id="fic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span class="fck" id="fck">5:00</span></button>
   <button class="fs-b" id="ftab">Ver tabla</button>
+  <button class="fs-b" id="fund">Deshacer</button>
   <button class="fs-b" id="fdr">EMPATE</button>
  </div>
  <button class="fsg" id="fgb" data-s="b"><span class="nm"></span><span class="sc">GANÓ</span><span class="hint">Tocá si ganó este equipo</span></button>
 </div>
 <div class="lk" id="lk" hidden role="dialog" aria-label="Pantalla de bloqueo OMEGA">
- <div class="lk-top"><span id="lps">Partido 1</span><span id="lwt">Espera</span></div>
+ <div class="lk-top"><span id="lps">Partido 1</span><button class="lkx hold" id="lund"><span>Mantené: deshacer</span></button><span id="lwt">Espera</span></div>
  <button class="lkg hold" id="lga"><span class="nm"></span><span class="sc">GANÓ</span><span class="hint">Mantené apretado si ganó</span></button>
  <div class="lk-mid"><button class="lkp hold" id="lpl"><span class="lck" id="lck">5:00</span><span id="lpt">Mantené para arrancar</span></button><button class="lkd hold" id="ldr"><span>EMPATE</span></button></div>
  <button class="lkg hold" id="lgb"><span class="nm"></span><span class="sc">GANÓ</span><span class="hint">Mantené apretado si ganó</span></button>
@@ -285,7 +286,7 @@ const render=()=>{
  const rev=S.m.map((x,i)=>li(x,i)).reverse(),none='<li class="empty">Todavía no terminó ningún partido.</li>';
  $('hist').innerHTML=rev.join('')||none;$('fhist').innerHTML=rev.slice(0,4).join('')||none;
  $('ftbody').innerHTML=$('tbody').innerHTML;
- const nu=(S.u||[]).length;$('bundo').disabled=!nu;$('bundo').style.opacity=nu?1:.4;
+ const nu=(S.u||[]).length;$('bundo').disabled=!nu;$('bundo').style.opacity=nu?1:.4;$('fund').style.opacity=nu?1:.45;$('lund').style.opacity=nu?1:.4;
  $('cmin').value=S.cfg.min;$('ctot').value=S.cfg.total;$('cw').value=S.w;$('cw').disabled=S.m.length>0||S.acc>0||!!S.st;
  $('fic').innerHTML=S.st?'<path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>':'<path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/>';
  $('fplay').setAttribute('aria-label',S.st?'Pausar reloj':'Arrancar reloj');
@@ -298,12 +299,12 @@ const ask=(q,t,opts)=>{$('dq').textContent=q;$('dt').textContent=t;const bx=$('d
  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}
  const bs=bx.querySelectorAll('button');bs.length&&bs[bs.length-1].focus()};
 let tt=null,tf=null;
-const toast=(msg,bl,fn)=>{$('tm').textContent=msg;tf=fn||null;$('tu').hidden=!fn;$('tu').textContent=bl||'';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),7000)};
+const toast=(msg,bl,fn)=>{$('tm').textContent=msg;tf=fn||null;$('tu').hidden=!fn;$('tu').textContent=bl||'';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),fn?10000:5000)};
 
 const stop=()=>{S.acc=el();S.st=null};
 const commit=(r,out)=>{
  alarmStop();
- snap('result',(r==='d'?'Empate ':'Ganó '+N[r==='a'?S.a:S.b]+' ')+'(partido #'+(S.m.length+1)+')');
+ snap('result',(r==='d'?'Empate ':'Ganó '+N[r==='a'?S.a:S.b]+' ')+'(partido #'+(S.m.length+1)+')',{wr:lastRun,at:Date.now()});lastRun=false;
  if(!S.t0)S.t0=Date.now();
  S.m.push({a:S.a,b:S.b,r,d:Math.min(S.acc,dur()),ts:Date.now(),out,ent:{...S.ent}});
  const inc=S.w;if(out===S.a)S.a=inc;else S.b=inc;
@@ -311,18 +312,22 @@ const commit=(r,out)=>{
  save();render();
  const x=S.m[S.m.length-1];
  toast(r==='d'?`Empate · sale ${N[out]}, entra ${N[inc]}`:`Ganó ${N[r==='a'?x.a:x.b]} · entra ${N[inc]}`,'Deshacer',undo)};
-const win=side=>{stop();commit(side,side==='a'?S.b:S.a)};
-const draw=()=>{stop();const ea=S.ent[S.a],eb=S.ent[S.b];
+let lastRun=false;
+const win=side=>{lastRun=!!S.st;stop();commit(side,side==='a'?S.b:S.a)};
+const draw=()=>{lastRun=!!S.st;stop();const ea=S.ent[S.a],eb=S.ent[S.b];
  if(ea!==eb){commit('d',ea<eb?S.a:S.b);return}
  save();render();
  ask('Empate','Los dos entraron juntos. ¿Quién sale?',[
-  {l:'Sale '+N[S.a],c:'tm t-'+S.a,f:()=>commit('d',S.a)},{l:'Sale '+N[S.b],c:'tm t-'+S.b,f:()=>commit('d',S.b)},{l:'Cancelar'}])};
+  {l:'Sale '+N[S.a],c:'tm t-'+S.a,f:()=>commit('d',S.a)},{l:'Sale '+N[S.b],c:'tm t-'+S.b,f:()=>commit('d',S.b)},{l:'Cancelar',f:()=>{if(lastRun&&!S.st&&!S.up){S.st=Date.now();lastRun=false;save();render()}}}])};
 /* Deshacer universal: cada cambio guarda una foto del torneo */
-function snap(k,l){const{u,fsm,lkm,...rest}=S;S.u=u||[];S.u.push({k,l,s:JSON.parse(JSON.stringify(rest))});if(S.u.length>50)S.u.shift()}
+function snap(k,l,ex){const{u,fsm,lkm,...rest}=S;S.u=u||[];S.u.push({k,l,s:JSON.parse(JSON.stringify(rest)),...(ex||{})});if(S.u.length>50)S.u.shift()}
 const undo=()=>{const u=S.u||[];if(!u.length){toast('No hay cambios para deshacer');return}
  const x=u.pop(),keep={u,fsm:S.fsm,lkm:S.lkm};
  if(x.k==='edit'){keep.acc=S.acc;keep.st=S.st;keep.up=S.up}
- S={...x.s,...keep};save();render();toast('Deshecho: '+x.l)};
+ S={...x.s,...keep};
+ /* si el partido estaba en juego cuando se tocó sin querer, el reloj sigue como si nada: cuenta el tiempo que pasó */
+ if(x.k==='result'&&x.wr&&x.at){S.st=x.at;S.up=false}
+ save();render();toast('Deshecho: '+x.l+(x.wr?' · el reloj sigue corriendo':''))};
 const notStarted=()=>!S.st&&!S.acc&&!S.up;
 const entOf=x=>x.ent||(x.prev&&x.prev.ent)||{};
 const setResult=(i,r,out)=>{const x=S.m[i];if(!x)return;
@@ -371,6 +376,7 @@ const fsClose=()=>{fs.hidden=true;document.body.style.overflow='';S.fsm=false;sa
 $('bfs').addEventListener('click',()=>fsOpen(true));$('fx').addEventListener('click',fsClose);
 ['fga','fgb'].forEach(id=>$(id).addEventListener('click',()=>{flash($(id));try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}win(id==='fga'?'a':'b')}));
 $('fdr').addEventListener('click',draw);
+$('fund').addEventListener('click',()=>{const u=S.u||[],x=u[u.length-1];if(!x){toast('No hay cambios para deshacer');return}ask('¿Deshacer?','Último cambio: '+x.l+'.',[{l:'Deshacer',c:'go',f:undo},{l:'Cancelar'}])});
 $('fplay').addEventListener('click',()=>{unlockAudio();toggle();getWl()});
 const tdlg=$('tdlg');$('ftab').addEventListener('click',()=>{render();try{tdlg.showModal()}catch(e){tdlg.setAttribute('open','')}});
 $('tclose').addEventListener('click',()=>tdlg.close());
@@ -393,6 +399,7 @@ $('blk').addEventListener('click',()=>lockOpen(true));$('flk').addEventListener(
 hold($('ldr'),700,draw);
 hold($('lpl'),600,()=>{unlockAudio();toggle()});
 hold($('lun'),900,lockClose);
+hold($('lund'),800,undo);
 
 $('bundo').addEventListener('click',()=>{const u=S.u||[],x=u[u.length-1];if(!x)return;
  ask('¿Deshacer el último cambio?','Último cambio: '+x.l+'.',[{l:'Deshacer',c:'go',f:undo},{l:'Cancelar'}])});
