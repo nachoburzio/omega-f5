@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMEGA F5</title>
+<meta name="claude:search" content="Marcador y planilla para un torneo de fútbol 5 de tres equipos (Rojo, Negro y Blanco) que rotan: el ganador queda en cancha. Se cuentan goles, se corre un reloj de partido de 5 minutos, y la tabla de posiciones y el historial se arman solos. Se puede usar con el celular bloqueado mediante los controles de música. Se ve como una cancha de noche con un tablero grande de estadio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: vestuario y tablero de estadio, directo, para usar con una mano al costado de la cancha
+   IDEA: el tablero electrónico de la cancha de F5 pintado sobre el césped
+   PICTURE: la cancha con sus líneas de cal, los dos equipos en juego, marcador y reloj enormes
+   COLOUR and TYPE: verde césped profundo, cal blanca, los tres colores de equipo; Anton para números, Barlow para texto
+   LAYOUT: cancha arriba a todo ancho, banco de suplentes debajo, tabla e historial; en celular reloj arriba y equipos lado a lado */
+:root{color-scheme:light dark;--bg:light-dark(#eef0e8,#08110c);--ink:light-dark(#0f1f17,#edf3ee);--mut:light-dark(#4d5e55,#9db0a5);--card:light-dark(#fff,#111d16);--line:light-dark(#d5dacd,#22342a);--pitch:light-dark(#22704a,#0e3a26);--pitch2:light-dark(#1e6743,#0c3322);--red:#d62828;--hot:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,12px)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:16px 0 12px}
+h1{font:400 clamp(32px,6vw,46px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.02em}
+h1 small{font:600 15px Barlow,sans-serif;color:var(--mut);letter-spacing:0;margin-left:8px}
+.tour{flex:1;min-width:220px;display:grid;gap:4px}
+.tour .row{display:flex;justify-content:space-between;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--pitch);transition:width .5s}
+.pitch{position:relative;border-radius:18px;overflow:hidden;color:#fff;padding:18px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"a m b";gap:14px;align-items:stretch;
+ background:repeating-linear-gradient(90deg,var(--pitch) 0 12.5%,var(--pitch2) 12.5% 25%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),inset 0 0 0 9px var(--pitch),0 10px 30px rgba(0,0,0,.25)}
+.pitch::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:rgba(255,255,255,.55)}
+.pitch::after{content:"";position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border:3px solid rgba(255,255,255,.55);border-radius:50%}
+.pitch>*{position:relative;z-index:1}
+.side{grid-area:a;display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 10px;border-radius:14px;background:rgba(0,0,0,.28);backdrop-filter:blur(2px)}
+#sb{grid-area:b}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.dot{width:18px;height:18px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 2px rgba(255,255,255,.85);flex:none}
+.side .chip{font:400 clamp(22px,3.4vw,30px)/1 Anton,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.score{font:400 clamp(84px,14vw,150px)/.9 Anton,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 4px 0 rgba(0,0,0,.3)}
+.t-r{--tc:#d62828;--tt:#fff}.t-n{--tc:#141414;--tt:#fff}.t-b{--tc:#f6f6f1;--tt:#111}
+button{font:700 16px Barlow,sans-serif;min-height:44px;border-radius:12px;border:0;padding:8px 16px;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.goal{width:100%;min-height:64px;font:400 26px Anton,sans-serif;letter-spacing:.05em;background:var(--tc);color:var(--tt);box-shadow:0 0 0 2px rgba(255,255,255,.8),0 5px 0 rgba(0,0,0,.35)}
+.goal:active{transform:translateY(3px);box-shadow:0 0 0 2px rgba(255,255,255,.8),0 2px 0 rgba(0,0,0,.35)}
+.minus{background:rgba(255,255,255,.14);color:#fff;font-size:14px;min-height:40px}
+.mid{grid-area:m;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.clock{font:400 clamp(64px,10vw,104px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.55);padding:8px 20px;border-radius:12px;color:var(--hot);white-space:nowrap}
+.clock.up{color:#fff;background:var(--red);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.55}}
+.state{font-weight:700;letter-spacing:.02em;min-height:24px}
+.mid .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;width:100%}
+.go{background:var(--hot);color:#111;min-width:130px;font-size:18px}
+.end{background:#fff;color:#0e3a26}.end.hl{box-shadow:0 0 0 4px var(--hot)}
+.bench{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 4px 6px;font-weight:600}
+.bench .chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 8px}
+.bench .dot{box-shadow:0 0 0 2px var(--line)}
+.mut{color:var(--mut);font-weight:400}
+.grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:18px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+h2{font:400 26px/1.1 Anton,sans-serif;letter-spacing:.03em;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+h2 button{font-size:14px;min-height:40px;background:var(--bg);border:1px solid var(--line)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600}th:first-child,td:first-child{text-align:left}
+td.pts{font:400 24px Anton,sans-serif}
+tr.lead td{background:light-dark(#f4f8e6,#16281c)}
+ol{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+li .n{color:var(--mut);width:2.2em;font-variant-numeric:tabular-nums}
+li .res{font:400 20px Anton,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+li .meta{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+.empty{color:var(--mut);padding:10px 0}
+details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:6px 0 4px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
+input,select{font:16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;margin-top:14px;align-items:start}
+.lock h2{margin-bottom:4px}.lock p{margin:0}
+.keys{list-style:none;margin:0;padding:0;display:grid;gap:6px}.keys li{display:flex;gap:10px;padding:0;border:0;flex-wrap:nowrap}.keys b{flex:none;width:7.5em}
+.lk-b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.lk-b button{flex:1 1 220px}
+.lk-b button.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
+@media(max-width:600px){.lock{grid-template-columns:minmax(0,1fr)}}
+.danger{background:var(--red);color:#fff;margin-top:12px}
+.ghost{background:var(--bg);border:1px solid var(--line)}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(420px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog p{font:400 26px/1.15 Anton,sans-serif;margin:0 0 6px}
+#dt{color:var(--mut);margin:0 0 16px}
+#dbx{display:grid;gap:10px}
+#dbx .tm{background:var(--tc);color:var(--tt);box-shadow:inset 0 0 0 2px var(--line)}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:#111;color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s;z-index:5;max-width:94vw}
+.toast.on{transform:translate(-50%,0)}.toast button{background:var(--hot);color:#111}
+textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .pitch{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"m m" "a b";padding:14px;gap:10px}
+ .pitch::after{top:auto;bottom:22%;width:110px;height:110px;margin:-55px}
+ .side{padding:12px 8px}.goal{min-height:72px}
+ th,td{padding:8px 4px}table{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.clock.up{animation:none}.toast,.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <h1>OMEGA <small>Fútbol 5 · 3 equipos</small></h1>
+ <div class="tour"><div class="row"><span id="tl">Torneo sin arrancar</span><span id="tt">0:00:00 / 2:00:00</span></div><div class="bar"><i id="tb"></i></div></div>
+</header>
+
+<section class="pitch" aria-label="Partido en juego">
+ <div class="side" id="sa"><span class="chip"><span class="dot"></span><span class="nm"></span></span><div class="score" aria-live="polite">0</div><button class="goal" data-s="a">+ GOL</button><button class="minus" data-s="a" data-d="-1">Anular gol</button></div>
+ <div class="mid">
+  <div class="state" id="ps">Partido 1</div>
+  <div class="clock" id="ck">5:00</div>
+  <div class="state" id="st">Listo para arrancar</div>
+  <div class="btns"><button class="go" id="bgo">Arrancar</button><button class="end" id="bend">Terminar</button></div>
+ </div>
+ <div class="side" id="sb"><span class="chip"><span class="dot"></span><span class="nm"></span></span><div class="score" aria-live="polite">0</div><button class="goal" data-s="b">+ GOL</button><button class="minus" data-s="b" data-d="-1">Anular gol</button></div>
+</section>
+<div class="bench"><span>Afuera esperando:</span><span class="chip" id="wc"><span class="dot"></span><span class="nm"></span></span><span class="mut" id="rule">Gana el que llegue a 2 goles o va ganando a los 5:00. Empate: sale el que estaba hace más.</span></div>
+
+<section class="lock card" aria-label="Usar con el celu bloqueado">
+ <div class="lk-t"><h2>Celu bloqueado</h2>
+ <p class="mut">Activalo y bloqueá el celu: en la pantalla de bloqueo aparecen los controles de música y se usan así.</p></div>
+ <ul class="keys"><li><b>Anterior</b><span id="kl">gol del equipo de la izquierda</span></li><li><b>Play / Pausa</b><span>arranca o pausa el reloj</span></li><li><b>Siguiente</b><span id="kr">gol del equipo de la derecha</span></li><li><b>Retroceder</b><span>anula el último gol (si tu celu lo muestra)</span></li></ul>
+ <div class="lk-b"><button id="blk" class="ghost">Activar controles con el celu bloqueado</button><button id="bwk" class="ghost">Mantener pantalla prendida</button></div>
+</section>
+
+<div class="grid">
+ <section class="card"><h2>Tabla <button id="bcopy">Copiar para WhatsApp</button></h2><div class="scroll"><table><thead><tr><th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody id="tbody"></tbody></table></div>
+  <textarea id="cp" hidden readonly aria-label="Resumen para copiar"></textarea></section>
+ <section class="card"><h2>Partidos <button id="bundo">Deshacer último</button></h2><ol id="hist"></ol></section>
+</div>
+
+<details class="card" style="margin-bottom:40px"><summary>Ajustes y reinicio</summary>
+ <div class="set">
+  <label>Minutos por partido<input type="number" id="cmin" min="1" max="30" inputmode="numeric"></label>
+  <label>Goles para ganar<input type="number" id="cgol" min="1" max="10" inputmode="numeric"></label>
+  <label>Duración del torneo (min)<input type="number" id="ctot" min="10" max="600" inputmode="numeric"></label>
+  <label>Espera el primer partido<select id="cw"><option value="r">Rojo</option><option value="n">Negro</option><option value="b">Blanco</option></select></label>
+ </div>
+ <p class="mut" id="cwn">Quién espera solo se puede cambiar antes del primer partido.</p>
+ <button class="danger" id="brst">Reiniciar torneo</button>
+</details>
+</div>
+
+<dialog id="dlg"><p id="dq"></p><div id="dt"></div><div id="dbx"></div></dialog>
+<div class="toast" id="toast" role="status"><span id="tm"></span><button id="tu">Deshacer</button></div>
+
+<script>
+{
+const K='omega-f5-v1',N={r:'Rojo',n:'Negro',b:'Blanco'},IDS=['r','n','b'];
+const def=()=>({v:1,cfg:{min:5,goals:2,total:120},a:'r',b:'n',w:'b',ga:0,gb:0,acc:0,st:null,up:false,ent:{r:0,n:0,b:null},m:[],t0:null});
+let S=null;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||S.v!==1)S=def();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const el=()=>S.acc+(S.st?Date.now()-S.st:0);
+const dur=()=>S.cfg.min*60000;
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const hms=ms=>{const s=Math.max(0,Math.floor(ms/1000));return Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+let ac=null;
+const beep=(n=3)=>{try{ac=ac||new AudioContext();for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.35;o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.3)}}catch(e){}try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}};
+const setTeam=(node,id)=>{node.className=node.className.replace(/\bt-\w\b/g,'').trim()+' t-'+id;node.querySelector('.nm').textContent=N[id]};
+
+const stats=()=>{const t={};IDS.forEach(i=>t[i]={id:i,pj:0,g:0,e:0,p:0,gf:0,gc:0,pts:0});
+ S.m.forEach(x=>{const A=t[x.a],B=t[x.b];A.pj++;B.pj++;A.gf+=x.ga;A.gc+=x.gb;B.gf+=x.gb;B.gc+=x.ga;
+  if(x.ga>x.gb){A.g++;A.pts+=3;B.p++}else if(x.gb>x.ga){B.g++;B.pts+=3;A.p++}else{A.e++;B.e++;A.pts++;B.pts++}});
+ return Object.values(t).sort((x,y)=>y.pts-x.pts||(y.gf-y.gc)-(x.gf-x.gc)||y.gf-x.gf||y.g-x.g)};
+
+const renderClock=()=>{const ck=$('ck'),left=dur()-el();ck.textContent=S.up?'0:00':mmss(left);ck.classList.toggle('up',S.up);
+ if(S.t0){const tot=S.cfg.total*60000,e=Date.now()-S.t0;$('tt').textContent=hms(e)+' / '+hms(tot);$('tb').style.width=Math.min(100,e/tot*100)+'%';
+  $('tl').textContent=e>=tot?'¡Se cumplió el tiempo del torneo!':'Torneo en curso'}else{$('tt').textContent='0:00:00 / '+hms(S.cfg.total*60000);$('tb').style.width='0';$('tl').textContent='Torneo sin arrancar'}
+ updMeta()};
+
+const render=()=>{
+ setTeam($('sa'),S.a);setTeam($('sb'),S.b);setTeam($('wc'),S.w);
+ $('sa').querySelector('.score').textContent=S.ga;$('sb').querySelector('.score').textContent=S.gb;
+ $('ps').textContent='Partido '+(S.m.length+1);
+ $('st').textContent=S.up?'¡Tiempo! Confirmá el resultado':S.st?'En juego':S.acc?'Pausado':'Listo para arrancar';
+ $('bgo').textContent=S.st?'Pausar':S.acc?'Seguir':'Arrancar';$('bgo').disabled=S.up;$('bgo').style.opacity=S.up?.4:1;
+ $('bend').classList.toggle('hl',S.up);
+ $('rule').textContent='Gana el que llegue a '+S.cfg.goals+' gol'+(S.cfg.goals>1?'es':'')+' o va ganando a los '+S.cfg.min+':00. Empate: sale el que estaba hace más.';
+ const st=stats();
+ $('tbody').innerHTML=st.map((x,i)=>{const dg=x.gf-x.gc;return `<tr class="${i===0&&x.pj?'lead':''}"><td><span class="chip t-${x.id}"><span class="dot"></span>${N[x.id]}</span></td><td class="pts">${x.pts}</td><td>${x.pj}</td><td>${x.g}</td><td>${x.e}</td><td>${x.p}</td><td>${x.gf}</td><td>${x.gc}</td><td>${dg>0?'+':''}${dg}</td></tr>`}).join('');
+ $('hist').innerHTML=S.m.length?S.m.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<li><span class="n">#${i+1}</span><span class="chip t-${x.a}"><span class="dot"></span>${N[x.a]}</span><span class="res">${x.ga} – ${x.gb}</span><span class="chip t-${x.b}"><span class="dot"></span>${N[x.b]}</span><span class="meta">${mmss(x.d)} · sale ${N[x.out]}</span></li>`).join(''):'<li class="empty">Todavía no terminó ningún partido.</li>';
+ $('bundo').disabled=!S.m.length;$('bundo').style.opacity=S.m.length?1:.4;
+ $('cmin').value=S.cfg.min;$('cgol').value=S.cfg.goals;$('ctot').value=S.cfg.total;$('cw').value=S.w;
+ const lock=S.m.length>0||S.acc>0||!!S.st;$('cw').disabled=lock;
+ $('kl').textContent='gol de '+N[S.a]+' (izquierda)';$('kr').textContent='gol de '+N[S.b]+' (derecha)';
+ renderClock()};
+
+const dlg=$('dlg');
+const ask=(q,t,opts)=>{$('dq').textContent=q;$('dt').textContent=t;const bx=$('dbx');bx.innerHTML='';
+ opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.l;b.className=o.c||'ghost';b.addEventListener('click',()=>{dlg.close();o.f&&o.f()});bx.appendChild(b)});
+ try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
+
+let tt=null;
+const toast=msg=>{$('tm').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),7000)};
+
+const stop=()=>{S.acc=el();S.st=null};
+const commit=out=>{
+ const prev={a:S.a,b:S.b,w:S.w,ga:S.ga,gb:S.gb,acc:S.acc,up:S.up,ent:{...S.ent}};
+ S.m.push({a:S.a,b:S.b,ga:S.ga,gb:S.gb,d:Math.min(S.acc,dur()),ts:Date.now(),out,prev});
+ const inc=S.w;if(out===S.a)S.a=inc;else S.b=inc;
+ S.w=out;S.ent[inc]=S.m.length;S.ent[out]=null;S.ga=0;S.gb=0;S.gl=[];S.acc=0;S.st=null;S.up=false;
+ save();render();
+ const x=S.m[S.m.length-1];
+ toast(x.ga===x.gb?`Empate ${x.ga}–${x.gb} · sale ${N[out]}, entra ${N[inc]}`:`Ganó ${N[x.ga>x.gb?x.a:x.b]} · entra ${N[inc]}`)};
+const finish=()=>{
+ stop();
+ if(S.ga!==S.gb){commit(S.ga>S.gb?S.b:S.a);return}
+ const ea=S.ent[S.a],eb=S.ent[S.b];
+ if(ea!==eb){commit(ea<eb?S.a:S.b);return}
+ save();render();
+ ask('Empate '+S.ga+' – '+S.gb,'Los dos entraron juntos. ¿Quién sale?',[
+  {l:'Sale '+N[S.a],c:'tm t-'+S.a,f:()=>commit(S.a)},{l:'Sale '+N[S.b],c:'tm t-'+S.b,f:()=>commit(S.b)},{l:'Cancelar'}])};
+const undo=()=>{if(!S.m.length)return;const x=S.m.pop();Object.assign(S,x.prev,{ent:{...x.prev.ent},st:null,gl:[]});save();render();$('toast').classList.remove('on');};
+
+const goal=(k,d)=>{
+ if(d<0&&!S[k])return;
+ S[k]=Math.max(0,S[k]+d);S.gl=S.gl||[];
+ if(d>0)S.gl.push(k);else{const i=S.gl.lastIndexOf(k);if(i>=0)S.gl.splice(i,1)}
+ if(d>0&&!S.t0)S.t0=Date.now();
+ if(d>0&&S[k]>=S.cfg.goals){finish();return}
+ save();render()};
+document.querySelectorAll('.goal,.minus').forEach(b=>b.addEventListener('click',()=>goal(b.dataset.s==='a'?'ga':'gb',+(b.dataset.d||1))));
+const toggle=()=>{if(S.up)return;if(S.st)stop();else{S.st=Date.now();if(!S.t0)S.t0=S.st}save();render()};
+$('bgo').addEventListener('click',()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}toggle()});
+
+/* Pantalla bloqueada: audio casi mudo en loop para que el celu muestre los controles multimedia */
+const ms=navigator.mediaSession;let au=null,lk=false,lastMeta='',lastArt='',art='';
+const silent=()=>{const sr=8000,n=sr*10,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++)v.setInt16(44+i*2,i%2?1:-1,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
+const COL={r:['#d62828','#fff'],n:['#141414','#fff'],b:['#f6f6f1','#111']};
+const drawArt=()=>{const key=S.a+S.ga+S.b+S.gb;if(key===lastArt)return art;lastArt=key;
+ try{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+  [[S.a,S.ga,0],[S.b,S.gb,256]].forEach(([t,g,o])=>{x.fillStyle=COL[t][0];x.fillRect(o,0,256,512);x.fillStyle=COL[t][1];x.textAlign='center';x.font='bold 230px Anton, Impact, sans-serif';x.fillText(String(g),o+128,330);x.font='bold 40px Barlow, sans-serif';x.fillText(N[t].toUpperCase(),o+128,430)});
+  x.fillStyle='#0e3a26';x.fillRect(250,0,12,512);art=c.toDataURL('image/png')}catch(e){art=''}return art};
+const updMeta=()=>{if(!lk||!ms)return;
+ const left=dur()-el(),title=`◀ ${N[S.a]} ${S.ga} – ${S.gb} ${N[S.b]} ▶`,artist=S.up?'¡Tiempo! Desbloqueá para confirmar':mmss(left)+(S.st?' · en juego':' · pausado')+' · espera '+N[S.w];
+ if(title+artist!==lastMeta){lastMeta=title+artist;
+  try{const a=drawArt();ms.metadata=new MediaMetadata({title,artist,album:'OMEGA · Partido '+(S.m.length+1),artwork:a?[{src:a,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}}
+ try{ms.playbackState='playing';ms.setPositionState({duration:dur()/1000,position:Math.min(el(),dur())/1000,playbackRate:1})}catch(e){}};
+const H={previoustrack:()=>goal('ga',1),nexttrack:()=>goal('gb',1),play:()=>{au&&au.play().catch(()=>{});toggle()},pause:()=>{au&&au.play().catch(()=>{});toggle()},
+ seekbackward:()=>{const k=(S.gl||[]).slice(-1)[0];if(k)goal(k,-1)}};
+const lockOn=()=>{if(!ms){toast('Este navegador no tiene controles de pantalla bloqueada');return}
+ try{ac=ac||new AudioContext();ac.resume()}catch(e){}
+ au=au||new Audio(silent());au.loop=true;
+ au.play().then(()=>{lk=true;for(const k in H){try{ms.setActionHandler(k,H[k])}catch(e){}}lastMeta='';updMeta();renderLock();toast('Listo: bloqueá el celu y usá los controles de música')})
+  .catch(()=>toast('El navegador no dejó reproducir el audio. Probá de nuevo.'))};
+const lockOff=()=>{lk=false;try{au&&au.pause()}catch(e){}for(const k in H){try{ms.setActionHandler(k,null)}catch(e){}}try{ms.metadata=null;ms.playbackState='none'}catch(e){}renderLock()};
+const renderLock=()=>{$('blk').textContent=lk?'Desactivar controles bloqueado':'Activar controles con el celu bloqueado';$('blk').classList.toggle('on',lk)};
+$('blk').addEventListener('click',()=>lk?lockOff():lockOn());
+let wl=null,wantWl=false;
+const getWl=async()=>{try{wl=await navigator.wakeLock.request('screen');$('bwk').classList.add('on');$('bwk').textContent='Pantalla siempre prendida: sí';wl.addEventListener('release',()=>{$('bwk').classList.remove('on');$('bwk').textContent='Mantener pantalla prendida'})}catch(e){wantWl=false;toast('Este navegador no deja mantener la pantalla prendida desde acá')}};
+$('bwk').addEventListener('click',()=>{if(wl&&!wl.released){wantWl=false;wl.release();wl=null}else{wantWl=true;getWl()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(wantWl&&(!wl||wl.released))getWl();render()}});
+$('bend').addEventListener('click',()=>{
+ if(!S.up&&!S.st&&!S.acc&&!S.ga&&!S.gb){toast('El partido todavía no arrancó');return}
+ if(S.up){finish();return}
+ const wasRun=!!S.st;stop();save();render();
+ ask('¿Terminar el partido?','Va '+S.ga+' – '+S.gb+' con '+mmss(dur()-S.acc)+' por jugar.',[
+  {l:'Sí, terminar',c:'go',f:finish},{l:'Seguir jugando',f:()=>{if(wasRun){S.st=Date.now();save();render()}}}])});
+$('bundo').addEventListener('click',()=>{const x=S.m[S.m.length-1];if(!x)return;
+ ask('¿Deshacer el partido #'+S.m.length+'?',N[x.a]+' '+x.ga+' – '+x.gb+' '+N[x.b]+'. Vuelve a la cancha tal como estaba al terminar.',[{l:'Deshacer',c:'go',f:undo},{l:'Cancelar'}])});
+$('tu').addEventListener('click',undo);
+$('brst').addEventListener('click',()=>ask('¿Reiniciar el torneo?','Se borran la tabla, los partidos y el reloj. No se puede deshacer.',[
+ {l:'Sí, borrar todo',c:'danger',f:()=>{const c=S.cfg;S=def();S.cfg=c;save();render()}},{l:'Cancelar'}]));
+const num=(id,key,lo,hi)=>$(id).addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>=lo&&v<=hi){S.cfg[key]=v;save()}render()});
+num('cmin','min',1,30);num('cgol','goals',1,10);num('ctot','total',10,600);
+$('cw').addEventListener('change',e=>{const w=e.target.value;const p=IDS.filter(i=>i!==w);S.w=w;S.a=p[0];S.b=p[1];S.ent={r:0,n:0,b:0};S.ent[w]=null;save();render()});
+$('bcopy').addEventListener('click',()=>{
+ const st=stats(),txt='OMEGA F5 — Tabla\n'+st.map((x,i)=>`${i+1}. ${N[x.id]} ${x.pts} pts (PJ ${x.pj} · ${x.g}G ${x.e}E ${x.p}P · ${x.gf}-${x.gc})`).join('\n')+
+  '\n\nPartidos\n'+(S.m.map((x,i)=>`#${i+1} ${N[x.a]} ${x.ga}-${x.gb} ${N[x.b]}`).join('\n')||'—');
+ const ta=$('cp');ta.value=txt;
+ const fb=()=>{ta.hidden=false;ta.focus();ta.select();toast('Seleccionado: copialo a mano')};
+ try{navigator.clipboard.writeText(txt).then(()=>{ta.hidden=true;toast('Tabla copiada')},fb)}catch(e){fb()}});
+
+setInterval(()=>{
+ if(S.st&&!S.up&&el()>=dur()){S.acc=dur();S.st=null;S.up=true;save();render();beep(3)}
+ else renderClock()},250);
+render();
+}
+</script>
+</body>
+</html>
