@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OMEGA F5</title>
-<meta name="claude:search" content="Marcador y planilla para un torneo de fútbol 5 de tres equipos (Rojo, Negro y Blanco) que rotan: el ganador queda en cancha. Se cuentan goles, se corre un reloj de partido de 5 minutos, y la tabla de posiciones y el historial se arman solos. Se puede usar con el celular bloqueado mediante los controles de música. Se ve como una cancha de noche con un tablero grande de estadio.">
+<meta name="claude:search" content="Marcador y planilla para un torneo de fútbol 5 de tres equipos (Rojo, Negro y Blanco) que rotan: el ganador queda en cancha. Se cuentan goles, se corre un reloj de partido de 5 minutos, y la tabla de posiciones y el historial se arman solos. Tiene un modo cancha a pantalla completa con botones gigantes por equipo, play y pausa del reloj y la tabla a un toque. Se ve como una cancha de noche con un tablero grande de estadio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,12 +73,37 @@ details{margin-top:20px}summary{cursor:pointer;font-weight:700;min-height:44px;d
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:6px 0 4px}
 label{display:grid;gap:4px;font-size:14px;color:var(--mut);font-weight:600}
 input,select{font:16px Barlow,sans-serif;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
-.lock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:6px 24px;margin-top:14px;align-items:start}
-.lock h2{margin-bottom:4px}.lock p{margin:0}
-.keys{list-style:none;margin:0;padding:0;display:grid;gap:6px}.keys li{display:flex;gap:10px;padding:0;border:0;flex-wrap:nowrap}.keys b{flex:none;width:7.5em}
-.lk-b{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.lk-b button{flex:1 1 220px}
-.lk-b button.on{background:var(--pitch);color:#fff;border-color:var(--pitch)}
-@media(max-width:600px){.lock{grid-template-columns:minmax(0,1fr)}}
+.launch{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0 0}
+.launch button{flex:1 1 260px;min-height:64px;font-size:19px;background:var(--pitch);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
+.launch svg{width:26px;height:26px}
+.fs{position:fixed;inset:0;z-index:4;background:#08100b;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto;grid-template-areas:"top" "a" "mid" "b" "bot";gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overscroll-behavior:contain}
+.fs[hidden]{display:none}
+.fs-top{grid-area:top;display:flex;align-items:center;gap:10px;font-weight:700;flex-wrap:wrap}.fs-top .sp{flex:1}
+.fs-top .chip{background:#1b2620;border-radius:999px;padding:4px 12px 4px 6px}
+.fsg{background:var(--tc);color:var(--tt);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.3);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;padding:6px}
+#fga{grid-area:a}#fgb{grid-area:b}
+.fsg.t-n{box-shadow:inset 0 0 0 3px rgba(255,255,255,.55)}
+.fsg .nm{font:400 clamp(24px,5vh,40px)/1.1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.fsg .sc{font:400 clamp(80px,20vh,210px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums}
+.fsg .hint{font:700 17px Barlow,sans-serif;opacity:.75}
+.fsg:active{transform:scale(.985);filter:brightness(1.15)}
+.fsg.flash{animation:fl .6s}@keyframes fl{0%{filter:brightness(1.9) saturate(1.3)}}
+.fs-mid{grid-area:mid;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:10px}
+.fs-b{background:#1b2620;color:#fff;min-height:64px;font-size:16px;line-height:1.15;padding:6px 8px}
+.fs-play{background:var(--hot);color:#111;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:84px;padding:6px 10px}
+.fs-play svg{width:34px;height:34px;flex:none}
+.fs-play.run{background:#fff}.fs-play.up{background:var(--red);color:#fff;animation:blink 1s steps(2) infinite}
+.fck{font:400 clamp(40px,10vw,64px)/1 Anton,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fs-bot{grid-area:bot}.fs-bot button{width:100%;min-height:52px}
+#fend.hl{background:var(--hot);color:#111}
+@media(orientation:landscape) and (min-width:640px){
+ .fs{grid-template-columns:minmax(0,1fr) minmax(200px,260px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"top top top" "a mid b" "bot bot bot"}
+ .fs-mid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+ .fs-play{flex-direction:column}
+}
+#tdlg{max-width:min(600px,96vw);width:600px}
+#tdlg table{font-size:15px}#tdlg h3{margin:16px 0 4px;font-size:15px;color:var(--mut)}
+#tdlg ol{max-height:none}#tdlg .close{width:100%;margin-top:14px}
 .danger{background:var(--red);color:#fff;margin-top:12px}
 .ghost{background:var(--bg);border:1px solid var(--line)}
 dialog{border:0;border-radius:18px;padding:22px;max-width:min(420px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -88,7 +113,7 @@ dialog p{font:400 26px/1.15 Anton,sans-serif;margin:0 0 6px}
 #dbx{display:grid;gap:10px}
 #dbx .tm{background:var(--tc);color:var(--tt);box-shadow:inset 0 0 0 2px var(--line)}
 .toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:#111;color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s;z-index:5;max-width:94vw}
-.toast.on{transform:translate(-50%,0)}.toast button{background:var(--hot);color:#111}
+.toast.on{transform:translate(-50%,0)}.fs:not([hidden])~.toast{bottom:auto;top:max(56px,env(safe-area-inset-top));transform:translate(-50%,-260%)}.fs:not([hidden])~.toast.on{transform:translate(-50%,0)}#tm{white-space:nowrap}.toast button{background:var(--hot);color:#111}
 textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
@@ -97,7 +122,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
  .side{padding:12px 8px}.goal{min-height:72px}
  th,td{padding:8px 4px}table{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){.clock.up{animation:none}.toast,.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.clock.up,.fs-play.up,.fsg.flash{animation:none}.toast,.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -119,12 +144,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
 </section>
 <div class="bench"><span>Afuera esperando:</span><span class="chip" id="wc"><span class="dot"></span><span class="nm"></span></span><span class="mut" id="rule">Gana el que llegue a 2 goles o va ganando a los 5:00. Empate: sale el que estaba hace más.</span></div>
 
-<section class="lock card" aria-label="Usar con el celu bloqueado">
- <div class="lk-t"><h2>Celu bloqueado</h2>
- <p class="mut">Activalo y bloqueá el celu: en la pantalla de bloqueo aparecen los controles de música y se usan así.</p></div>
- <ul class="keys"><li><b>Anterior</b><span id="kl">gol del equipo de la izquierda</span></li><li><b>Play / Pausa</b><span>arranca o pausa el reloj</span></li><li><b>Siguiente</b><span id="kr">gol del equipo de la derecha</span></li><li><b>Retroceder</b><span>anula el último gol (si tu celu lo muestra)</span></li></ul>
- <div class="lk-b"><button id="blk" class="ghost">Activar controles con el celu bloqueado</button><button id="bwk" class="ghost">Mantener pantalla prendida</button></div>
-</section>
+<div class="launch"><button id="bfs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Modo cancha: botones grandes</button></div>
 
 <div class="grid">
  <section class="card"><h2>Tabla <button id="bcopy">Copiar para WhatsApp</button></h2><div class="scroll"><table><thead><tr><th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody id="tbody"></tbody></table></div>
@@ -144,6 +164,19 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
 </details>
 </div>
 
+<div class="fs" id="fs" hidden role="dialog" aria-label="Modo cancha">
+ <div class="fs-top"><span id="fps">Partido 1</span><span class="sp"></span><span>Espera</span><span class="chip" id="fwc"><span class="dot"></span><span class="nm"></span></span><button class="fs-b" id="fx" style="min-height:44px">Salir</button></div>
+ <button class="fsg" id="fga" data-s="a"><span class="nm"></span><span class="sc">0</span><span class="hint">Tocá para sumar gol</span></button>
+ <div class="fs-mid">
+  <button class="fs-b" id="fun">Anular último gol</button>
+  <button class="fs-play" id="fplay" aria-label="Arrancar o pausar el reloj"><svg id="fic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/></svg><span class="fck" id="fck">5:00</span></button>
+  <button class="fs-b" id="ftab">Ver tabla</button>
+ </div>
+ <button class="fsg" id="fgb" data-s="b"><span class="nm"></span><span class="sc">0</span><span class="hint">Tocá para sumar gol</span></button>
+ <div class="fs-bot"><button class="fs-b" id="fend">Terminar partido</button></div>
+</div>
+<dialog id="tdlg" aria-label="Tabla de posiciones"><p>Tabla</p><div class="scroll"><table><thead><tr><th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody id="ftbody"></tbody></table></div>
+ <h3>Últimos partidos</h3><ol id="fhist"></ol><button class="go close" id="tclose">Volver al partido</button></dialog>
 <dialog id="dlg"><p id="dq"></p><div id="dt"></div><div id="dbx"></div></dialog>
 <div class="toast" id="toast" role="status"><span id="tm"></span><button id="tu">Deshacer</button></div>
 
@@ -171,7 +204,7 @@ const stats=()=>{const t={};IDS.forEach(i=>t[i]={id:i,pj:0,g:0,e:0,p:0,gf:0,gc:0
 const renderClock=()=>{const ck=$('ck'),left=dur()-el();ck.textContent=S.up?'0:00':mmss(left);ck.classList.toggle('up',S.up);
  if(S.t0){const tot=S.cfg.total*60000,e=Date.now()-S.t0;$('tt').textContent=hms(e)+' / '+hms(tot);$('tb').style.width=Math.min(100,e/tot*100)+'%';
   $('tl').textContent=e>=tot?'¡Se cumplió el tiempo del torneo!':'Torneo en curso'}else{$('tt').textContent='0:00:00 / '+hms(S.cfg.total*60000);$('tb').style.width='0';$('tl').textContent='Torneo sin arrancar'}
- updMeta()};
+ if(!$('fs').hidden){const f=$('fck');f.textContent=$('ck').textContent;const p=$('fplay');p.classList.toggle('up',S.up);p.classList.toggle('run',!!S.st)}};
 
 const render=()=>{
  setTeam($('sa'),S.a);setTeam($('sb'),S.b);setTeam($('wc'),S.w);
@@ -187,7 +220,15 @@ const render=()=>{
  $('bundo').disabled=!S.m.length;$('bundo').style.opacity=S.m.length?1:.4;
  $('cmin').value=S.cfg.min;$('cgol').value=S.cfg.goals;$('ctot').value=S.cfg.total;$('cw').value=S.w;
  const lock=S.m.length>0||S.acc>0||!!S.st;$('cw').disabled=lock;
- $('kl').textContent='gol de '+N[S.a]+' (izquierda)';$('kr').textContent='gol de '+N[S.b]+' (derecha)';
+ setTeam($('fga'),S.a);setTeam($('fgb'),S.b);setTeam($('fwc'),S.w);
+ $('fga').querySelector('.sc').textContent=S.ga;$('fgb').querySelector('.sc').textContent=S.gb;
+ $('fps').textContent='Partido '+(S.m.length+1);
+ $('fic').innerHTML=S.st?'<path fill="currentColor" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/>':'<path fill="currentColor" d="M7 4.5v15l12.5-7.5z"/>';
+ $('fplay').setAttribute('aria-label',S.st?'Pausar reloj':'Arrancar reloj');
+ $('fend').classList.toggle('hl',S.up);$('fend').textContent=S.up?'¡Tiempo! Confirmar resultado':'Terminar partido';
+ $('fun').disabled=!(S.gl&&S.gl.length);$('fun').style.opacity=(S.gl&&S.gl.length)?1:.45;
+ $('ftbody').innerHTML=$('tbody').innerHTML;
+ $('fhist').innerHTML=S.m.length?$('hist').innerHTML.split('</li>').slice(0,4).join('</li>')+'</li>':'<li class="empty">Todavía no terminó ningún partido.</li>';
  renderClock()};
 
 const dlg=$('dlg');
@@ -195,8 +236,8 @@ const ask=(q,t,opts)=>{$('dq').textContent=q;$('dt').textContent=t;const bx=$('d
  opts.forEach(o=>{const b=document.createElement('button');b.textContent=o.l;b.className=o.c||'ghost';b.addEventListener('click',()=>{dlg.close();o.f&&o.f()});bx.appendChild(b)});
  try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}};
 
-let tt=null;
-const toast=msg=>{$('tm').textContent=msg;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),7000)};
+let tt=null,tf=null;
+const toast=(msg,bl,fn)=>{$('tm').textContent=msg;tf=fn||null;$('tu').hidden=!fn;$('tu').textContent=bl||'';$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),7000)};
 
 const stop=()=>{S.acc=el();S.st=null};
 const commit=out=>{
@@ -206,7 +247,7 @@ const commit=out=>{
  S.w=out;S.ent[inc]=S.m.length;S.ent[out]=null;S.ga=0;S.gb=0;S.gl=[];S.acc=0;S.st=null;S.up=false;
  save();render();
  const x=S.m[S.m.length-1];
- toast(x.ga===x.gb?`Empate ${x.ga}–${x.gb} · sale ${N[out]}, entra ${N[inc]}`:`Ganó ${N[x.ga>x.gb?x.a:x.b]} · entra ${N[inc]}`)};
+ toast(x.ga===x.gb?`Empate ${x.ga}–${x.gb} · sale ${N[out]}, entra ${N[inc]}`:`Ganó ${N[x.ga>x.gb?x.a:x.b]} · entra ${N[inc]}`,'Deshacer',undo)};
 const finish=()=>{
  stop();
  if(S.ga!==S.gb){commit(S.ga>S.gb?S.b:S.a);return}
@@ -228,35 +269,23 @@ document.querySelectorAll('.goal,.minus').forEach(b=>b.addEventListener('click',
 const toggle=()=>{if(S.up)return;if(S.st)stop();else{S.st=Date.now();if(!S.t0)S.t0=S.st}save();render()};
 $('bgo').addEventListener('click',()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}toggle()});
 
-/* Pantalla bloqueada: audio casi mudo en loop para que el celu muestre los controles multimedia */
-const ms=navigator.mediaSession;let au=null,lk=false,lastMeta='',lastArt='',art='';
-const silent=()=>{const sr=8000,n=sr*10,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
- w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
- for(let i=0;i<n;i++)v.setInt16(44+i*2,i%2?1:-1,true);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))};
-const COL={r:['#d62828','#fff'],n:['#141414','#fff'],b:['#f6f6f1','#111']};
-const drawArt=()=>{const key=S.a+S.ga+S.b+S.gb;if(key===lastArt)return art;lastArt=key;
- try{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
-  [[S.a,S.ga,0],[S.b,S.gb,256]].forEach(([t,g,o])=>{x.fillStyle=COL[t][0];x.fillRect(o,0,256,512);x.fillStyle=COL[t][1];x.textAlign='center';x.font='bold 230px Anton, Impact, sans-serif';x.fillText(String(g),o+128,330);x.font='bold 40px Barlow, sans-serif';x.fillText(N[t].toUpperCase(),o+128,430)});
-  x.fillStyle='#0e3a26';x.fillRect(250,0,12,512);art=c.toDataURL('image/png')}catch(e){art=''}return art};
-const updMeta=()=>{if(!lk||!ms)return;
- const left=dur()-el(),title=`◀ ${N[S.a]} ${S.ga} – ${S.gb} ${N[S.b]} ▶`,artist=S.up?'¡Tiempo! Desbloqueá para confirmar':mmss(left)+(S.st?' · en juego':' · pausado')+' · espera '+N[S.w];
- if(title+artist!==lastMeta){lastMeta=title+artist;
-  try{const a=drawArt();ms.metadata=new MediaMetadata({title,artist,album:'OMEGA · Partido '+(S.m.length+1),artwork:a?[{src:a,sizes:'512x512',type:'image/png'}]:[]})}catch(e){}}
- try{ms.playbackState='playing';ms.setPositionState({duration:dur()/1000,position:Math.min(el(),dur())/1000,playbackRate:1})}catch(e){}};
-const H={previoustrack:()=>goal('ga',1),nexttrack:()=>goal('gb',1),play:()=>{au&&au.play().catch(()=>{});toggle()},pause:()=>{au&&au.play().catch(()=>{});toggle()},
- seekbackward:()=>{const k=(S.gl||[]).slice(-1)[0];if(k)goal(k,-1)}};
-const lockOn=()=>{if(!ms){toast('Este navegador no tiene controles de pantalla bloqueada');return}
- try{ac=ac||new AudioContext();ac.resume()}catch(e){}
- au=au||new Audio(silent());au.loop=true;
- au.play().then(()=>{lk=true;for(const k in H){try{ms.setActionHandler(k,H[k])}catch(e){}}lastMeta='';updMeta();renderLock();toast('Listo: bloqueá el celu y usá los controles de música')})
-  .catch(()=>toast('El navegador no dejó reproducir el audio. Probá de nuevo.'))};
-const lockOff=()=>{lk=false;try{au&&au.pause()}catch(e){}for(const k in H){try{ms.setActionHandler(k,null)}catch(e){}}try{ms.metadata=null;ms.playbackState='none'}catch(e){}renderLock()};
-const renderLock=()=>{$('blk').textContent=lk?'Desactivar controles bloqueado':'Activar controles con el celu bloqueado';$('blk').classList.toggle('on',lk)};
-$('blk').addEventListener('click',()=>lk?lockOff():lockOn());
-let wl=null,wantWl=false;
-const getWl=async()=>{try{wl=await navigator.wakeLock.request('screen');$('bwk').classList.add('on');$('bwk').textContent='Pantalla siempre prendida: sí';wl.addEventListener('release',()=>{$('bwk').classList.remove('on');$('bwk').textContent='Mantener pantalla prendida'})}catch(e){wantWl=false;toast('Este navegador no deja mantener la pantalla prendida desde acá')}};
-$('bwk').addEventListener('click',()=>{if(wl&&!wl.released){wantWl=false;wl.release();wl=null}else{wantWl=true;getWl()}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(wantWl&&(!wl||wl.released))getWl();render()}});
+/* Modo cancha: pantalla completa con botones grandes */
+const fs=$('fs');let wl=null;
+const unGoal=()=>{const k=(S.gl||[]).slice(-1)[0];if(k){goal(k,-1);toast('Gol anulado: '+N[k==='ga'?S.a:S.b])}};
+const getWl=async()=>{try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}};
+const fsOpen=(user)=>{fs.hidden=false;document.body.style.overflow='hidden';S.fsm=true;save();render();
+ if(user){try{ac=ac||new AudioContext();ac.resume()}catch(e){}try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}getWl()}};
+const fsClose=()=>{fs.hidden=true;document.body.style.overflow='';S.fsm=false;save();try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}try{wl&&wl.release()}catch(e){}wl=null;render()};
+$('bfs').addEventListener('click',()=>fsOpen(true));$('fx').addEventListener('click',fsClose);
+['fga','fgb'].forEach(id=>$(id).addEventListener('click',()=>{const k=id==='fga'?'ga':'gb',t=S[k==='ga'?'a':'b'],b=$(id);
+ b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
+ const before=S.m.length;goal(k,1);if(S.m.length===before)toast('Gol de '+N[t],'Anular',unGoal)}));
+$('fun').addEventListener('click',unGoal);
+$('fplay').addEventListener('click',()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}if(S.up){$('bend').click();return}toggle();getWl()});
+$('fend').addEventListener('click',()=>$('bend').click());
+const tdlg=$('tdlg');$('ftab').addEventListener('click',()=>{render();try{tdlg.showModal()}catch(e){tdlg.setAttribute('open','')}});
+$('tclose').addEventListener('click',()=>tdlg.close());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!fs.hidden)getWl();render()}});
 $('bend').addEventListener('click',()=>{
  if(!S.up&&!S.st&&!S.acc&&!S.ga&&!S.gb){toast('El partido todavía no arrancó');return}
  if(S.up){finish();return}
@@ -265,7 +294,7 @@ $('bend').addEventListener('click',()=>{
   {l:'Sí, terminar',c:'go',f:finish},{l:'Seguir jugando',f:()=>{if(wasRun){S.st=Date.now();save();render()}}}])});
 $('bundo').addEventListener('click',()=>{const x=S.m[S.m.length-1];if(!x)return;
  ask('¿Deshacer el partido #'+S.m.length+'?',N[x.a]+' '+x.ga+' – '+x.gb+' '+N[x.b]+'. Vuelve a la cancha tal como estaba al terminar.',[{l:'Deshacer',c:'go',f:undo},{l:'Cancelar'}])});
-$('tu').addEventListener('click',undo);
+$('tu').addEventListener('click',()=>{const f=tf;$('toast').classList.remove('on');f&&f()});
 $('brst').addEventListener('click',()=>ask('¿Reiniciar el torneo?','Se borran la tabla, los partidos y el reloj. No se puede deshacer.',[
  {l:'Sí, borrar todo',c:'danger',f:()=>{const c=S.cfg;S=def();S.cfg=c;save();render()}},{l:'Cancelar'}]));
 const num=(id,key,lo,hi)=>$(id).addEventListener('change',e=>{const v=Math.round(+e.target.value);if(v>=lo&&v<=hi){S.cfg[key]=v;save()}render()});
@@ -281,6 +310,7 @@ $('bcopy').addEventListener('click',()=>{
 setInterval(()=>{
  if(S.st&&!S.up&&el()>=dur()){S.acc=dur();S.st=null;S.up=true;save();render();beep(3)}
  else renderClock()},250);
+if(S.fsm)fsOpen(false);
 render();
 }
 </script>
