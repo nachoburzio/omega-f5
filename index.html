@@ -2,9 +2,15 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OMEGA F5</title>
-<meta name="claude:search" content="Marcador y planilla para un torneo de fútbol 5 de tres equipos (Rojo, Negro y Blanco) que rotan: el ganador queda en cancha. Se cuentan goles, se corre un reloj de partido de 5 minutos, y la tabla de posiciones y el historial se arman solos. Tiene un modo cancha a pantalla completa con botones gigantes por equipo, play y pausa del reloj y la tabla a un toque. Se ve como una cancha de noche con un tablero grande de estadio.">
+<meta name="claude:search" content="Marcador y planilla para un torneo de fútbol 5 de tres equipos (Rojo, Negro y Blanco) que rotan: el ganador queda en cancha. Se cuentan goles, se corre un reloj de partido de 5 minutos, y la tabla de posiciones y el historial se arman solos. Tiene una pantalla de bloqueo propia, negra y sin apagarse, donde todo se hace manteniendo apretado, y un modo cancha a pantalla completa con botones gigantes por equipo, play y pausa del reloj y la tabla a un toque. Se ve como una cancha de noche con un tablero grande de estadio.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OMEGA">
+<meta name="theme-color" content="#08100b">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +22,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#eef0e8,#08110c);--ink:light-dark(#0f1f17,#edf3ee);--mut:light-dark(#4d5e55,#9db0a5);--card:light-dark(#fff,#111d16);--line:light-dark(#d5dacd,#22342a);--pitch:light-dark(#22704a,#0e3a26);--pitch2:light-dark(#1e6743,#0c3322);--red:#d62828;--hot:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-top:env(safe-area-inset-top)}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,12px)}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:16px 0 12px}
 h1{font:400 clamp(32px,6vw,46px)/1.05 Anton,Impact,sans-serif;margin:0;letter-spacing:.02em}
@@ -115,7 +121,27 @@ dialog p{font:400 26px/1.15 Anton,sans-serif;margin:0 0 6px}
 #dt{color:var(--mut);margin:0 0 16px}
 #dbx{display:grid;gap:10px}
 #dbx .tm{background:var(--tc);color:var(--tt);box-shadow:inset 0 0 0 2px var(--line)}
-.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:#111;color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s;z-index:5;max-width:94vw}
+.lk{position:fixed;inset:0;z-index:6;background:#000;color:#8d8d8d;display:grid;grid-template-rows:auto minmax(0,1fr) auto minmax(0,1fr) auto;gap:12px;padding:max(14px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overscroll-behavior:contain}
+.lk[hidden]{display:none}
+.lk-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.lck{font:400 clamp(48px,9vh,72px)/1 Anton,sans-serif;color:#c9c9c9;font-variant-numeric:tabular-nums}
+.lck.up{color:var(--red);animation:blink 1s steps(2) infinite}
+.hold{position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;-webkit-tap-highlight-color:transparent}
+.hold>*{position:relative;z-index:1}
+.hold::after{content:"";position:absolute;inset:0;background:var(--tc,#fff);opacity:.3;transform:scaleX(0);transform-origin:left}
+.hold.ing::after{transform:scaleX(1);transition:transform var(--hd,.6s) linear}
+.lkg{background:#060606;color:#9a9a9a;border:3px solid var(--tc);border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.lkg.t-n{border-color:#4a4a4a;--tc:#777}
+.lkg .nm{font:400 clamp(22px,4.5vh,36px)/1.1 Anton,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd}
+.lkg .sc{font:400 clamp(72px,17vh,170px)/1 Anton,sans-serif;color:#e2e2e2;font-variant-numeric:tabular-nums}
+.lkg .hint{font-size:15px}
+.lkp{--tc:var(--hot);background:#0c0c0c;color:#d0d0d0;border:2px solid #3a3a2a;min-height:70px;font-size:18px;border-radius:18px}
+.lkp.up{border-color:var(--red);color:#fff}
+.lku{--tc:#fff;background:#0a0a0a;color:#777;border:1px solid #262626;min-height:58px;border-radius:999px;font-size:16px}
+.lkg.flash{animation:fl .6s}
+.lk:not([hidden])~.toast{top:auto;bottom:calc(env(safe-area-inset-bottom) + 86px);transform:translate(-50%,400%)}.lk:not([hidden])~.toast.on{transform:translate(-50%,0)}
+.help{margin:10px 0 0;padding-left:1.2em;color:var(--mut)}.help li{display:list-item;border:0;padding:3px 0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);background:#111;color:#fff;border-radius:14px;padding:8px 8px 8px 18px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .25s;z-index:7;max-width:94vw}
 .toast.on{transform:translate(-50%,0)}.fs:not([hidden])~.toast{bottom:auto;top:max(56px,env(safe-area-inset-top));transform:translate(-50%,-260%)}.fs:not([hidden])~.toast.on{transform:translate(-50%,0)}#tm{white-space:nowrap}.toast button{background:var(--hot);color:#111}
 textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
 @media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
@@ -125,7 +151,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
  .side{padding:12px 8px}.goal{min-height:72px}
  th,td{padding:8px 4px}table{font-size:14px}
 }
-@media(prefers-reduced-motion:reduce){.clock.up,.fs-play.up,.fsg.flash{animation:none}.toast,.bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){.lck.up,.lkg.flash,.hold.ing::after{animation:none;transition:none}.clock.up,.fs-play.up,.fsg.flash{animation:none}.toast,.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -147,7 +173,15 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
 </section>
 <div class="bench"><span>Afuera esperando:</span><span class="chip" id="wc"><span class="dot"></span><span class="nm"></span></span><span class="mut" id="rule">Gana el que llegue a 2 goles o va ganando a los 5:00. Empate: sale el que estaba hace más.</span></div>
 
-<div class="launch"><button id="bfs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Modo cancha: botones grandes</button></div>
+<div class="launch"><button id="bfs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Modo cancha: botones grandes</button><button id="blk" style="background:#111;color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Pantalla de bloqueo OMEGA</button></div>
+<details class="card" style="margin-top:12px"><summary>Cómo usarla con el celu "bloqueado" (iPhone)</summary>
+ <ol class="help">
+  <li>En Safari tocá Compartir → <b>Agregar a pantalla de inicio</b>. Se abre como app, sin barras.</li>
+  <li>Tocá <b>Pantalla de bloqueo OMEGA</b> (o <b>Bloquear</b> en el modo cancha). La pantalla queda negra y no se apaga.</li>
+  <li>Para sumar gol, arrancar o pausar, <b>mantené apretado</b> hasta que se llene el botón: así no se cargan goles en el bolsillo.</li>
+  <li>Para salir, mantené apretado <b>Desbloquear</b>.</li>
+  <li>Si igual se apaga: Ajustes → Pantalla y brillo → <b>Bloqueo automático: Nunca</b> durante el torneo. Con <b>Acceso guiado</b> (Ajustes → Accesibilidad) el celu queda trabado en la app.</li>
+ </ol></details>
 
 <div class="grid">
  <section class="card"><h2>Tabla <button id="bcopy">Copiar para WhatsApp</button></h2><div class="scroll"><table><thead><tr><th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody id="tbody"></tbody></table></div>
@@ -168,7 +202,7 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
 </div>
 
 <div class="fs" id="fs" hidden role="dialog" aria-label="Modo cancha">
- <div class="fs-top"><span id="fps">Partido 1</span><span class="sp"></span><span>Espera</span><span class="chip" id="fwc"><span class="dot"></span><span class="nm"></span></span><button class="fs-b" id="fx" style="min-height:44px">Salir</button></div>
+ <div class="fs-top"><span id="fps">Partido 1</span><span class="sp"></span><span>Espera</span><span class="chip" id="fwc"><span class="dot"></span><span class="nm"></span></span><button class="fs-b" id="flk" style="min-height:44px">Bloquear</button><button class="fs-b" id="fx" style="min-height:44px">Salir</button></div>
  <button class="fsg" id="fga" data-s="a"><span class="nm"></span><span class="sc">0</span><span class="hint">Tocá para sumar gol</span></button>
  <div class="fs-mid">
   <button class="fs-b" id="fun">Anular último gol</button>
@@ -177,6 +211,13 @@ textarea{width:100%;min-height:160px;font:14px/1.4 ui-monospace,monospace;border
  </div>
  <button class="fsg" id="fgb" data-s="b"><span class="nm"></span><span class="sc">0</span><span class="hint">Tocá para sumar gol</span></button>
  <div class="fs-bot"><button class="fs-b" id="fend">Terminar partido</button></div>
+</div>
+<div class="lk" id="lk" hidden role="dialog" aria-label="Pantalla de bloqueo OMEGA">
+ <div class="lk-top"><span id="lps">Partido 1</span><span class="lck" id="lck">5:00</span><span id="lwt">Espera</span></div>
+ <button class="lkg hold" id="lga"><span class="nm"></span><span class="sc">0</span><span class="hint">Mantené apretado para gol</span></button>
+ <button class="lkp hold" id="lpl"><span id="lpt">Mantené para arrancar</span></button>
+ <button class="lkg hold" id="lgb"><span class="nm"></span><span class="sc">0</span><span class="hint">Mantené apretado para gol</span></button>
+ <button class="lku hold" id="lun"><span>Mantené apretado para desbloquear</span></button>
 </div>
 <dialog id="tdlg" aria-label="Tabla de posiciones"><p>Tabla</p><div class="scroll"><table><thead><tr><th>Equipo</th><th>Pts</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th></tr></thead><tbody id="ftbody"></tbody></table></div>
  <h3>Últimos partidos</h3><ol id="fhist"></ol><button class="go close" id="tclose">Volver al partido</button></dialog>
@@ -207,7 +248,8 @@ const stats=()=>{const t={};IDS.forEach(i=>t[i]={id:i,pj:0,g:0,e:0,p:0,gf:0,gc:0
 const renderClock=()=>{const ck=$('ck'),left=dur()-el();ck.textContent=S.up?'0:00':mmss(left);ck.classList.toggle('up',S.up);
  if(S.t0){const tot=S.cfg.total*60000,e=Date.now()-S.t0;$('tt').textContent=hms(e)+' / '+hms(tot);$('tb').style.width=Math.min(100,e/tot*100)+'%';
   $('tl').textContent=e>=tot?'¡Se cumplió el tiempo del torneo!':'Torneo en curso'}else{$('tt').textContent='0:00:00 / '+hms(S.cfg.total*60000);$('tb').style.width='0';$('tl').textContent='Torneo sin arrancar'}
- if(!$('fs').hidden){const f=$('fck');f.textContent=$('ck').textContent;const p=$('fplay');p.classList.toggle('up',S.up);p.classList.toggle('run',!!S.st)}};
+ if(!$('fs').hidden){const f=$('fck');f.textContent=$('ck').textContent;const p=$('fplay');p.classList.toggle('up',S.up);p.classList.toggle('run',!!S.st)}
+ if(!$('lk').hidden){$('lck').textContent=$('ck').textContent;$('lck').classList.toggle('up',S.up)}};
 
 const render=()=>{
  setTeam($('sa'),S.a);setTeam($('sb'),S.b);setTeam($('wc'),S.w);
@@ -231,6 +273,10 @@ const render=()=>{
  $('fend').classList.toggle('hl',S.up);$('fend').textContent=S.up?'¡Tiempo! Confirmar resultado':'Terminar partido';
  $('fun').disabled=!(S.gl&&S.gl.length);$('fun').style.opacity=(S.gl&&S.gl.length)?1:.45;
  $('ftbody').innerHTML=$('tbody').innerHTML;
+ setTeam($('lga'),S.a);setTeam($('lgb'),S.b);
+ $('lga').querySelector('.sc').textContent=S.ga;$('lgb').querySelector('.sc').textContent=S.gb;
+ $('lps').textContent='Partido '+(S.m.length+1);$('lwt').textContent='Espera '+N[S.w];
+ $('lpt').textContent=S.up?'¡Tiempo! Mantené para cerrar el partido':S.st?'Mantené para pausar':S.acc?'Mantené para seguir':'Mantené para arrancar';$('lpl').classList.toggle('up',S.up);
  $('fhist').innerHTML=S.m.length?$('hist').innerHTML.split('</li>').slice(0,4).join('</li>')+'</li>':'<li class="empty">Todavía no terminó ningún partido.</li>';
  renderClock()};
 
@@ -275,10 +321,10 @@ $('bgo').addEventListener('click',()=>{try{ac=ac||new AudioContext();ac.resume()
 /* Modo cancha: pantalla completa con botones grandes */
 const fs=$('fs');let wl=null;
 const unGoal=()=>{const k=(S.gl||[]).slice(-1)[0];if(k){goal(k,-1);toast('Gol anulado: '+N[k==='ga'?S.a:S.b])}};
-const getWl=async()=>{try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen')}catch(e){}};
+const getWl=async()=>{try{if(!wl||wl.released)wl=await navigator.wakeLock.request('screen');return true}catch(e){return false}};
 const fsOpen=(user)=>{fs.hidden=false;document.body.style.overflow='hidden';S.fsm=true;save();render();
  if(user){try{ac=ac||new AudioContext();ac.resume()}catch(e){}try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();r&&r.catch&&r.catch(()=>{})}catch(e){}getWl()}};
-const fsClose=()=>{fs.hidden=true;document.body.style.overflow='';S.fsm=false;save();try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}try{wl&&wl.release()}catch(e){}wl=null;render()};
+const fsClose=()=>{fs.hidden=true;document.body.style.overflow='';S.fsm=false;save();try{document.fullscreenElement&&document.exitFullscreen().catch(()=>{})}catch(e){}if($('lk').hidden){try{wl&&wl.release()}catch(e){}wl=null}render()};
 $('bfs').addEventListener('click',()=>fsOpen(true));$('fx').addEventListener('click',fsClose);
 ['fga','fgb'].forEach(id=>$(id).addEventListener('click',()=>{const k=id==='fga'?'ga':'gb',t=S[k==='ga'?'a':'b'],b=$(id);
  b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}
@@ -288,7 +334,27 @@ $('fplay').addEventListener('click',()=>{try{ac=ac||new AudioContext();ac.resume
 $('fend').addEventListener('click',()=>$('bend').click());
 const tdlg=$('tdlg');$('ftab').addEventListener('click',()=>{render();try{tdlg.showModal()}catch(e){tdlg.setAttribute('open','')}});
 $('tclose').addEventListener('click',()=>tdlg.close());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!fs.hidden)getWl();render()}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(!fs.hidden||!lk.hidden)getWl();render()}});
+
+/* Pantalla de bloqueo OMEGA: negra, sin apagarse, todo con mantener apretado */
+const lk=$('lk');
+const hold=(b,ms,fn)=>{let t=null;b.style.setProperty('--hd',ms+'ms');
+ const cl=()=>{if(t){clearTimeout(t);t=null}b.classList.remove('ing')};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();cl();void b.offsetWidth;b.classList.add('ing');t=setTimeout(()=>{t=null;b.classList.remove('ing');try{navigator.vibrate&&navigator.vibrate(80)}catch(e){}fn()},ms)});
+ ['pointerup','pointercancel','pointerleave'].forEach(v=>b.addEventListener(v,cl));
+ b.addEventListener('contextmenu',e=>e.preventDefault());
+ b.addEventListener('click',e=>e.preventDefault());
+ b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})};
+const lockOpen=async user=>{lk.hidden=false;document.body.style.overflow='hidden';S.lkm=true;save();render();
+ if(user){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+ const ok=await getWl();if(!ok&&user)toast('Tu celu no deja mantener la pantalla prendida: poné Bloqueo automático en Nunca')};
+const lockClose=()=>{lk.hidden=true;S.lkm=false;save();if(fs.hidden){document.body.style.overflow='';try{wl&&wl.release()}catch(e){}wl=null}render()};
+$('blk').addEventListener('click',()=>lockOpen(true));$('flk').addEventListener('click',()=>lockOpen(true));
+['lga','lgb'].forEach(id=>hold($(id),600,()=>{const k=id==='lga'?'ga':'gb',t=S[k==='ga'?'a':'b'],b=$(id);
+ b.classList.remove('flash');void b.offsetWidth;b.classList.add('flash');
+ const before=S.m.length;goal(k,1);if(S.m.length===before)toast('Gol de '+N[t],'Anular',unGoal)}));
+hold($('lpl'),600,()=>{try{ac=ac||new AudioContext();ac.resume()}catch(e){}if(S.up)finish();else toggle()});
+hold($('lun'),900,lockClose);
 $('bend').addEventListener('click',()=>{
  if(!S.up&&!S.st&&!S.acc&&!S.ga&&!S.gb){toast('El partido todavía no arrancó');return}
  if(S.up){finish();return}
@@ -314,6 +380,7 @@ setInterval(()=>{
  if(S.st&&!S.up&&el()>=dur()){S.acc=dur();S.st=null;S.up=true;save();render();beep(3)}
  else renderClock()},250);
 if(S.fsm)fsOpen(false);
+if(S.lkm)lockOpen(false);
 render();
 }
 </script>
